@@ -1,0 +1,392 @@
+/* Variables de couleurs CommerciaBank */
+:root {
+    --primary-color: #b8962f;          /* Or/Jaune foncé du logo */
+    --secondary-color: #5c5c5c;         /* Gris foncé du logo */
+
+    /* Couleurs de l'interface utilisateur */
+    --sidebar-bg: #2a2a2a;              /* Fond très foncé pour la sidebar, pour le contraste */
+    --sidebar-collapsed-bg: #1a1a1a;    /* Fond légèrement plus foncé pour la sidebar réduite */
+    --navbar-bg: #ffffff;               /* Fond blanc pour la navbar */
+    --navbar-text-color: #333333;       /* Texte foncé pour la navbar */
+    --navbar-icon-color: #5c5c5c;       /* Icônes navbar en gris du logo */
+    --text-color: #e0e0e0;              /* Texte clair de la sidebar */
+    --text-color-light: #a0a0a0;        /* Texte plus clair (pour titres de section, rôles) */
+    --icon-color: #e0e0e0;              /* Couleur des icônes par défaut de la sidebar */
+    --border-color: rgba(255, 255, 255, 0.1); /* Bordures subtiles de la sidebar */
+    --user-avatar-bg: #4a4a4a;          /* Fond de l'avatar si pas d'image */
+
+    /* Dimensions */
+    --sidebar-width-expanded: 250px;
+    --sidebar-width-collapsed: 70px;
+    --navbar-height: 90px; /* Hauteur de la barre de navigation */
+}
+
+/* Styles globaux pour le corps */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif; /* Exemple, utilisez votre police */
+    display: flex; /* Active le flexbox sur le body pour aligner sidebar et main-content-area */
+    height: 100vh; /* Le body prend toute la hauteur de la fenêtre */
+    overflow: hidden; /* Empêche le défilement global du body */
+}
+
+
+/* Styles de la Sidebar */
+.sidebar {
+    width: var(--sidebar-width-expanded); /* Largeur par défaut */
+    background-color: var(--sidebar-bg);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0; /* Empêche la sidebar de rétrécir */
+}
+
+/* Lorsque la sidebar est réduite (classe sur le body) */
+body.sidebar-collapsed .sidebar {
+    width: var(--sidebar-width-collapsed);
+    background-color: var(--sidebar-collapsed-bg);
+}
+
+/* Header de la sidebar (Logo CommerciaBank) */
+.sidebar-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Alignement du logo à gauche */
+    border-bottom: 1px solid var(--border-color);
+    min-height: var(--navbar-height); /* Alignement avec la hauteur de la navbar */
+}
+
+/* Ajuster le header de la sidebar en mode réduit */
+body.sidebar-collapsed .sidebar-header {
+    justify-content: center; /* Centrer le logo quand la sidebar est réduite */
+    padding: 20px 0; /* Ajuster le padding */
+}
+
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.logo-icon {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Cacher le texte du logo en mode réduit */
+body.sidebar-collapsed .logo-text {
+    opacity: 0;
+    width: 0;
+    margin-left: -10px; /* Permet un petit décalage pour masquer */
+}
+
+/* Navigation de la sidebar */
+.sidebar-nav {
+    flex-grow: 1;
+    padding: 20px 0;
+    overflow-y: auto; /* Permet le défilement interne de la navigation si elle est trop longue */
+    scrollbar-width: none;
+}
+.sidebar-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.menu-section {
+    margin-bottom: 25px;
+    padding: 0 20px;
+}
+
+/* Cacher le titre de section en mode réduit */
+body.sidebar-collapsed .section-title {
+    opacity: 0;
+    height: 0; /* Cache complètement */
+    margin-bottom: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.section-title {
+    display: block;
+    font-size: 0.8em;
+    color: var(--text-color-light);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+body.sidebar-collapsed .sidebar-nav a {
+    justify-content: center; /* Centrer les icônes en mode réduit */
+    padding: 12px 0; /* Ajuster le padding */
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(151, 153, 3, 0.582);
+}
+
+.sidebar-nav li.active a {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.sidebar-nav a i {
+    font-size: 1.1em;
+    margin-right: 15px;
+    color: var(--icon-color);
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+body.sidebar-collapsed .sidebar-nav a i {
+    margin-right: 0; /* Pas de marge à droite en mode réduit */
+}
+
+.sidebar-nav li.active a i {
+    color: #ffffff;
+}
+
+.nav-text {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Cacher le texte de navigation en mode réduit */
+body.sidebar-collapsed .nav-text {
+    opacity: 0;
+    width: 0; /* S'assure qu'il ne prend pas d'espace */
+}
+
+/* Infobulle au survol des icônes lorsque le menu est réduit */
+body.sidebar-collapsed .sidebar-nav a {
+    position: relative;
+}
+
+body.sidebar-collapsed .sidebar-nav a:hover .nav-text {
+    opacity: 1;
+    width: auto;
+    position: absolute;
+    left: var(--sidebar-width-collapsed);
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--sidebar-bg);
+    padding: 8px 15px;
+    border-radius: 5px;
+    z-index: 10;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    display: block; /* S'assure que le texte est visible au survol */
+}
+
+
+/* Footer de la sidebar (Info utilisateur) */
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    min-height: 80px;
+}
+
+body.sidebar-collapsed .sidebar-footer {
+    padding: 15px 0; /* Ajuster le padding en mode réduit */
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+body.sidebar-collapsed .user-info {
+    justify-content: center; /* Centrer les infos utilisateur en mode réduit */
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--user-avatar-bg);
+    object-fit: cover;
+    margin-right: 15px;
+    border: 2px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+body.sidebar-collapsed .user-avatar {
+    margin-right: 0; /* Pas de marge à droite en mode réduit */
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Cacher les détails de l'utilisateur en mode réduit */
+body.sidebar-collapsed .user-details {
+    opacity: 0;
+    width: 0; /* S'assure qu'il ne prend pas d'espace */
+}
+
+.user-name {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.user-role {
+    font-size: 0.8em;
+    color: var(--text-color-light);
+}
+
+
+/* ===== Media Queries ===== */
+
+/* Pour les écrans de taille moyenne (ex: tablettes en mode portrait) */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width-expanded: 220px;
+    }
+}
+
+/* Pour les petits écrans (ex: smartphones, petites tablettes) */
+@media (max-width: 768px) {
+    /* La sidebar est masquée complètement par défaut sur mobile */
+    .sidebar {
+        position: fixed; /* Re-positionne en fixe sur mobile pour le masquage/affichage */
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1000;
+        transform: translateX(-100%); /* Masquée par défaut */
+        width: var(--sidebar-width-expanded); /* Sur mobile, elle est "pleine" quand visible */
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2); /* Ombre pour la faire ressortir */
+    }
+    /* Classe pour afficher/masquer la sidebar sur mobile */
+    .sidebar-hidden-mobile {
+        transform: translateX(-100%) !important;
+    }
+    .sidebar:not(.sidebar-hidden-mobile) { /* Quand la sidebar est visible sur mobile */
+        transform: translateX(0%) !important;
+    }
+
+    /* Le main-content-area prend toute la largeur et n'est pas décalé par la sidebar */
+    .main-content-area {
+        margin-left: 0 !important; /* Important pour annuler la marge desktop */
+    }
+
+    /* En mobile, la sidebar n'est jamais "collapsed" visuellement comme sur desktop */
+    body.sidebar-collapsed .sidebar {
+        width: var(--sidebar-width-expanded); /* Force la largeur étendue pour le mobile */
+        background-color: var(--sidebar-bg);
+    }
+    body.sidebar-collapsed .logo-text,
+    body.sidebar-collapsed .section-title,
+    body.sidebar-collapsed .nav-text,
+    body.sidebar-collapsed .user-details {
+        opacity: 1; /* Rendre le texte visible sur mobile quand la sidebar est ouverte */
+        width: auto;
+    }
+    body.sidebar-collapsed .sidebar-nav a,
+    body.sidebar-collapsed .sidebar-header,
+    body.sidebar-collapsed .sidebar-footer {
+        justify-content: flex-start; /* Réinitialiser l'alignement pour mobile */
+    }
+    body.sidebar-collapsed .sidebar-nav a i,
+    body.sidebar-collapsed .user-avatar {
+        margin-right: 15px; /* Réinitialiser les marges des icônes/avatars */
+    }
+
+    /* Ajustements de la navbar pour mobile */
+    .navbar-title {
+        font-size: 1.2em; /* Titre plus petit */
+        margin-left: 10px;
+    }
+    .navbar-icon {
+        margin-left: 15px; /* Icônes un peu plus rapprochées */
+    }
+    .navbar-user-name {
+        display: none; /* Cache le nom de l'utilisateur dans la navbar sur mobile */
+    }
+    .dropdown-arrow {
+        margin-left: 0;
+    }
+    /* Affiche le bouton de bascule de la sidebar dans la navbar */
+    .navbar-toggle-sidebar-btn {
+        display: block;
+    }
+    /* Cache le bouton de bascule desktop sur mobile */
+    .toggle-desktop-sidebar-btn {
+        display: none;
+    }
+
+
+    /* Backdrop pour la sidebar mobile */
+    .sidebar-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999; /* Just below the sidebar */
+        transition: opacity 0.3s ease;
+        opacity: 1;
+    }
+}
+
+/* Pour les très petits écrans (ex: smartphones en mode portrait) */
+@media (max-width: 480px) {
+    :root {
+        --sidebar-width-collapsed: 60px;
+    }
+    .navbar {
+        padding: 0 10px; /* Moins de padding sur la navbar */
+    }
+    .navbar-icon {
+        margin-left: 10px;
+    }
+    .content {
+        padding: 15px;
+    }
+    .notification-badge {
+        right: 180px; /* Ajuster la position pour les petits écrans */
+    }
+}
